@@ -28,6 +28,13 @@
   src: url('../fonts/caveat-latin.woff2') format('woff2');
 }
 @font-face {
+  font-family: 'Mrs Saint Delafield';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/mrs-saint-delafield-latin.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 100 900;
@@ -978,6 +985,62 @@ section {
   width: 100%;
   height: 100%;
 }
+/* notes in the margin beside each school, in the hand of the one by the
+   links and in the school's own colour: Michigan's Block M and cheer, and
+   a whale for Nanjing (the name sounds like "blue whale") in its purple */
+.track-note {
+  position: absolute;
+  right: calc(100% + 0.9rem);
+  top: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--hand);
+  font-size: 1.25rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-5deg);
+  transform-origin: right center;
+  pointer-events: none;
+}
+.track-blue {
+  color: #00274c;
+}
+.track-purple {
+  color: #6a005f;
+}
+.doodle {
+  flex: none;
+  display: block;
+  width: 2.9rem;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* drawn facing left; turned to face the school */
+  transform: scaleX(-1);
+}
+.doodle circle {
+  fill: currentColor;
+  stroke: none;
+}
+/* the Block M, in maize with the blue line; a letter is not turned round */
+.block-m {
+  width: 1.9rem;
+  fill: #ffcb05;
+  stroke-width: 1.6;
+  transform: rotate(-3deg);
+}
+/* with no margin to write in, the notes are left out */
+@media (max-width: 1180px) {
+  .track-note {
+    display: none;
+  }
+}
+
 .track-head {
   display: flex;
   align-items: baseline;
@@ -1018,6 +1081,272 @@ section {
 
 .photography {
   margin-top: 5rem;
+}
+
+/* under the last project: a terminal line still loading the next ones,
+   typed out when it is first seen (site.js), then the dots keep ticking */
+.more-soon {
+  margin: 2rem 0 0;
+  text-align: center;
+  font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--graphite);
+}
+.more-prompt {
+  color: var(--quiet);
+}
+/* the dots keep their width so the centred line does not shift as they tick */
+.more-soon.is-loading .more-dots {
+  display: inline-block;
+  width: 3ch;
+  text-align: left;
+}
+/* the cursor is there while the line is typed, then the dots take over */
+.more-soon.is-loading .more-cursor {
+  display: none;
+}
+html:not(.js) .more-cursor {
+  display: none;
+}
+.more-cursor {
+  margin-left: 0.1em;
+  animation: more-blink 1s steps(1) infinite;
+}
+@keyframes more-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-cursor {
+    animation: none;
+  }
+}
+
+/* seasonal: a note in the hand of the margin notes, beside a few prints
+   of Christmas trees dropped loosely on the page, each overlapping the last */
+.xmas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  /* sits in the main column, above the projects */
+  margin-top: 3.6rem;
+  position: relative;
+}
+.xmas-note {
+  position: relative;
+  flex: 1 1 15rem;
+  max-width: 19rem;
+  /* room underneath for the stamp */
+  margin-bottom: 3.6rem;
+  transform: rotate(-2deg);
+}
+.xmas-card {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--star);
+}
+/* a postmark in red ink, with its cancelling lines, brushed in once the
+   note is written: a wide bristly stroke sweeps back and forth over it */
+.xmas-stamp {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -4.9rem;
+  width: 8.8rem;
+  height: 5rem;
+  overflow: visible;
+  color: #b3261e;
+  opacity: 0.88;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+.xmas-stamp text,
+.xmas-stamp .ink {
+  fill: currentColor;
+  stroke: none;
+}
+.xmas-stamp text {
+  text-anchor: middle;
+  font-family: var(--sans);
+  font-weight: 600;
+}
+.xmas-stamp .ring {
+  font-size: 7.6px;
+  letter-spacing: 0.16em;
+}
+/* details left clear of ink inside a solid shape */
+.xmas-stamp .gap {
+  fill: var(--paper);
+  stroke: none;
+}
+.xmas-brush {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms cubic-bezier(0.4, 0, 0.3, 1);
+  transition-delay: calc(var(--n, 0) * 17ms + 350ms);
+}
+.js .xmas:not(.is-dealt) .xmas-brush {
+  stroke-dashoffset: 1;
+}
+.xmas-card > span {
+  display: block;
+  margin-top: 0.5em;
+}
+.xmas-trees {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  /* room on the right for the prints to slide apart */
+  padding: 0.8rem 4.2rem 0.8rem 0.4rem;
+  list-style: none;
+}
+/* each print: --r its tilt, --y its drop, --x how far it slides when the
+   pile is fanned out. The left print lies on top. */
+.xmas-trees li {
+  --x: 0rem;
+  --w: min(11.5rem, 25vw);
+  position: relative;
+  flex: none;
+  width: var(--w);
+  /* a Polaroid print: 88 x 107 mm around a 79 mm square picture, so a
+     narrow border at the sides and top and a deep one at the foot */
+  padding: calc(var(--w) * 0.068) calc(var(--w) * 0.051) calc(var(--w) * 0.25);
+  background: linear-gradient(160deg, #fff, #f6f4ee);
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.07),
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 10px 18px -8px rgb(0 0 0 / 0.38);
+  transform: translate(0, var(--y)) rotate(var(--r));
+  transition:
+    transform 700ms var(--glide),
+    opacity 500ms ease;
+}
+.xmas-trees li + li {
+  margin-left: -1.7rem;
+}
+/* no cursor to fan them out on a phone, so they overlap less there */
+@media (max-width: 600px) {
+  .xmas-trees {
+    padding-right: 0.4rem;
+  }
+  .xmas-trees li {
+    --w: 28vw;
+  }
+  .xmas-trees li + li {
+    margin-left: -0.6rem;
+  }
+}
+.xmas-trees li:nth-child(1) {
+  --r: -6deg;
+  --y: 0.3rem;
+  z-index: 3;
+}
+.xmas-trees li:nth-child(2) {
+  --r: 3deg;
+  --y: -0.5rem;
+  --x: 2rem;
+  z-index: 2;
+  transition-delay: 60ms;
+}
+.xmas-trees li:nth-child(3) {
+  --r: -2deg;
+  --y: 0.6rem;
+  --x: 4rem;
+  z-index: 1;
+  transition-delay: 120ms;
+}
+.xmas-trees img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* all cut to the proportions of the first */
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  /* the picture sits a hair below the border, as in a real print */
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+  background: #111;
+}
+/* where it was taken, signed small in the bottom left corner of the print */
+.xmas-place {
+  position: absolute;
+  left: calc(var(--w) * 0.075);
+  bottom: calc(var(--w) * 0.055);
+  font-family: 'Mrs Saint Delafield', var(--hand);
+  font-size: calc(var(--w) * 0.092);
+  line-height: 1;
+  white-space: nowrap;
+  color: #3a3a3f;
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+}
+/* the prints further right have their corner under a neighbour, so
+   their names start clear of it */
+.xmas-trees li + li .xmas-place {
+  left: 2.5rem;
+}
+.xmas-trees li:nth-child(2) .xmas-place {
+  left: 3.3rem;
+}
+@media (max-width: 600px) {
+  .xmas-trees li + li .xmas-place {
+    left: 1.1rem;
+  }
+  .xmas-trees li:nth-child(2) .xmas-place {
+    left: 1.9rem;
+  }
+}
+/* under the cursor the pile fans out to the right until nothing is covered,
+   and the prints straighten a little */
+@media (hover: hover) {
+  .xmas-trees:hover li {
+    transform: translate(var(--x), 0) rotate(calc(var(--r) * 0.35));
+  }
+}
+/* dealt onto the page when first scrolled to: until then the prints wait
+   in one stack under the first (site.js adds .is-dealt) */
+.js .xmas:not(.is-dealt) .xmas-trees li {
+  opacity: 0;
+  transform: translate(calc(var(--x) * -2.4), 1.2rem) rotate(0deg);
+}
+/* the note is written out once, letter by letter, when first seen:
+   site.js wraps each letter and sets --i, its place in the line of writing */
+.xmas-card .w {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1;
+  /* hung from the top of the line so the boxes cannot push lines apart */
+  vertical-align: top;
+  margin-top: 0.1em;
+}
+.xmas-card .ch {
+  display: inline-block;
+  line-height: 1;
+  /* wide enough for the slant of the hand, which leans out of each box */
+  clip-path: inset(-0.4em -0.6em -0.4em -0.6em);
+  transition: clip-path 110ms linear calc(var(--i) * 17ms + 150ms);
+}
+.js .xmas:not(.is-dealt) .xmas-card .ch {
+  clip-path: inset(0 100% 0 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-trees li,
+  .xmas-brush,
+  .xmas-card .ch {
+    transition: none;
+  }
 }
 
 .photography-head h2 {

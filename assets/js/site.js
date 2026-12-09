@@ -376,3 +376,98 @@
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
   })
 })()
+
+// the Christmas card: the note is written out and the prints dealt the first
+// time they are seen; the stamp comes down when the writing is done
+;(() => {
+  const xmas = document.querySelector('.xmas')
+  if (!xmas) return
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  // wrap each letter so it can be uncovered in writing order
+  const note = xmas.querySelector('.xmas-card')
+  if (note && !still) {
+    note.setAttribute('aria-label', note.textContent.replace(/\s+/g, ' ').trim())
+    let i = 0
+    const wrap = (node) => {
+      if (node.nodeType === 1) return Array.from(node.childNodes).forEach(wrap)
+      if (node.nodeType !== 3) return
+      const frag = document.createDocumentFragment()
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return
+        if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(' '))
+        const word = document.createElement('span')
+        word.className = 'w'
+        word.setAttribute('aria-hidden', 'true')
+        for (const c of part) {
+          // an apostrophe stays with the letter before it: on its own it
+          // sits on a different baseline and pushes the lines apart
+          if (/['\u2019]/.test(c) && word.lastChild) {
+            word.lastChild.textContent += c
+            continue
+          }
+          const ch = document.createElement('span')
+          ch.className = 'ch'
+          ch.style.setProperty('--i', i++)
+          ch.textContent = c
+          word.appendChild(ch)
+        }
+        i += 2 // the pen lifts between words
+        frag.appendChild(word)
+      })
+      node.replaceWith(frag)
+    }
+    wrap(note)
+    xmas.style.setProperty('--n', i) // how long the writing takes, for the stamp
+  }
+
+  const deal = () => xmas.classList.add('is-dealt')
+  if (!('IntersectionObserver' in window)) deal()
+  else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return
+        deal()
+        io.disconnect()
+      },
+      { threshold: 0.35 },
+    )
+    io.observe(xmas)
+  }
+})()
+
+// "more on the way": typed like a command when first seen, then the dots tick
+;(() => {
+  const line = document.querySelector('.more-soon')
+  if (!line) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return line.classList.add('is-loading')
+  const text = line.querySelector('.more-text')
+  const dots = line.querySelector('.more-dots')
+  if (!text || !dots || !('IntersectionObserver' in window)) return
+  const full = text.textContent
+  text.textContent = ''
+  dots.textContent = ''
+  const tick = () => {
+    line.classList.add('is-loading')
+    let n = 0
+    setInterval(() => {
+      n = (n + 1) % 4
+      dots.textContent = '.'.repeat(n)
+    }, 450)
+  }
+  const type = (i) => {
+    text.textContent = full.slice(0, i)
+    if (i >= full.length) return setTimeout(tick, 300)
+    // uneven, like a hand on a keyboard
+    setTimeout(() => type(i + 1), 35 + Math.random() * 60)
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return
+      io.disconnect()
+      setTimeout(() => type(1), 400)
+    },
+    { threshold: 1 },
+  )
+  io.observe(line)
+})()
