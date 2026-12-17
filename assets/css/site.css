@@ -648,7 +648,7 @@ section {
 
 .paper-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 0.56fr) minmax(0, 1.44fr);
   border: 1px solid var(--rule);
   border-radius: 14px;
   overflow: hidden;
@@ -667,7 +667,7 @@ section {
 .paper-plate {
   display: grid;
   place-items: center;
-  padding: 1.25rem 1rem;
+  padding: 1rem 0.9rem;
   background: #f4f4f2;
   border-right: 1px solid var(--rule);
   overflow: hidden;
@@ -688,17 +688,17 @@ section {
 .paper-card-body {
   display: flex;
   flex-direction: column;
-  padding: 1.35rem 1.5rem 1.4rem;
+  padding: 1.1rem 1.4rem 1.15rem;
 }
 
 .paper-card h3 {
-  margin: 0 0 0.45rem;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.1875rem;
-  line-height: 1.3;
-  letter-spacing: -0.008em;
-  text-wrap: balance;
+  margin: 0 0 0.4rem;
+  font-family: var(--sans);
+  font-weight: 620;
+  font-size: 0.96875rem;
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  text-wrap: pretty;
 }
 
 .paper-card h3 a {
@@ -709,7 +709,36 @@ section {
 }
 
 .paper-card .summary {
-  margin-top: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+/* where it appeared: the body face at the body size, bold italic, in the
+   blue of the ICLR mark taken dark enough to read on white */
+.paper-venue {
+  margin: 0.3rem 0 0;
+  font-size: 0.9375rem;
+  font-style: italic;
+  font-weight: 650;
+  color: #1877c5;
+}
+/* an honour sits under the venue, behind the giver's mark */
+.paper-honor {
+  margin: 0.1rem 0 0;
+  font-size: 0.9375rem;
+  color: #3a3b45;
+}
+.paper-honor a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration-color: transparent;
+}
+.paper-honor a:hover {
+  text-decoration-color: currentColor;
+}
+.paper-honor img {
+  width: 1.15rem;
+  height: auto;
 }
 
 .paper-actions {
@@ -717,7 +746,7 @@ section {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: auto 0 0;
-  padding-top: 1.05rem;
+  padding-top: 0.8rem;
 }
 
 .chip {
